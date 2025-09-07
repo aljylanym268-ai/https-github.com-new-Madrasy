@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madrasy - منصة الدروس الخصوصية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7f9, #e8f5e9);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            background: white;
+            color: #27ae60;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .screen {
+            display: none;
+            padding: 25px 20px;
+            animation: fadeIn 0.5s;
+            padding-bottom: 80px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 3px;
+        }
+        
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .subject-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #27ae60;
+            background: white;
+        }
+        
+        .subject-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #27ae60;
+            background: #e8f5e9;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        
+        .tutor-list {
+            margin-top: 25px;
+        }
+        
+        .tutor-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .tutor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #27ae60;
+        }
+        
+        .tutor-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+            border: 3px solid #27ae60;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tutor-info {
+            flex: 1;
+        }
+        
+        .tutor-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .tutor-desc {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        .tutor-rating {
+            color: #f39c12;
+            margin: 5px 0;
+            font-size: 15px;
+        }
+        
+        .tutor-price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #27ae60;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-rating {
+            font-size: 20px;
+            color: #f39c12;
+            margin: 10px 0;
+        }
+        
+        .subjects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .subject-tag {
+            background: #e8f5e9;
+            color: #27ae60;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .time-slot {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .time-slot:hover {
+            background: #e8f5e9;
+            border-color: #27ae60;
+        }
+        
+        .time-slot.selected {
+            background: #27ae60;
+            border-color: #219653;
+            color: white;
+        }
+        
+        .payment-options {
+            margin: 25px 0;
+        }
+        
+        .payment-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            background: #e8f5e9;
+            border-color: #27ae60;
+        }
+        
+        .payment-option.selected {
+            background: #e8f5e9;
+            border-color: #27ae60;
+        }
+        
+        .payment-icon {
+            font-size: 28px;
+            margin-left: 15px;
+            color: #27ae60;
+        }
+        
+        .confirmation-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .confirmation-icon {
+            font-size: 80px;
+            color: #27ae60;
+            margin: 20px 0;
+            animation: bounce 1s;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        
+        .booking-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #27ae60, #219653);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 50px;
+            left: 0;
+            right: 0;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto;
+            z-index: 100;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: #27ae60;
+            background: #e8f5e9;
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .login-options {
+            margin-top: 30px;
+        }
+        
+        .login-option {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        
+        .login-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #27ae60;
+        }
+        
+        .login-option.primary {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+        }
+        
+        .login-option.secondary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+        }
+        
+        .copyright-footer {
+            text-align: center;
+            padding: 12px;
+            color: #a0a0a0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            font-size: 13px;
+            z-index: 110;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .back-to-login {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .login-form {
+            margin-top: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5a6268;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #27ae60;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+        
+        .remember-forgot a {
+            color: #3498db;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .remember-forgot a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .welcome-text {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #5a6268;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="back-to-login" onclick="showScreen('login-screen')" id="backButton" style="display: none;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="logo">
+                <i class="fas fa-book"></i> Madrasy
+            </div>
+            <p>منصة الدروس الخصوصية عبر الإنترنت</p>
+        </header>
+        
+        <!-- شاشة تسجيل الدخول -->
+        <div id="login-screen" class="screen active">
+            <h2>تسجيل الدخول</h2>
+            <div class="welcome-text">
+                <p>مرحباً بك في منصة Madrasy للدروس الخصوصية</p>
+                <p>سجل دخولك للاستفادة من خدماتنا التعليمية المتميزة</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox"> تذكرني
+                    </label>
+                    <a href="#">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button class="btn" onclick="login()">
+                    تسجيل الدخول <i class="fas fa-sign-in-alt"></i>
+                </button>
+                
+                <p style="text-align: center; margin-top: 25px;">
+                    ليس لديك حساب؟ <a href="#" style="color: #3498db; font-weight: 500;">أنشئ حساب الآن</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- شاشة المواد الدراسية -->
+        <div id="subjects-screen" class="screen">
+            <h2>اختر المادة الدراسية</h2>
+            <p style="text-align: center; color: #6c757d;">
+                اختر المادة التي تحتاج إلى مساعدة فيها
+            </p>
+            
+            <div class="subject-grid">
+                <div class="subject-card" onclick="selectSubject('اللغة العربية')">
+                    <div class="subject-icon">
+                        <i class="fas fa-pen"></i>
+                    </div>
+                    <div>اللغة العربية</div>
+                </div>
+                
+                <div class="subject-card" onclick="selectSubject('اللغة الإنجليزية')">
+                    <div class="subject-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>اللغة الإنجليزية</div>
+                </div>
+                
+                <div class="subject-card" onclick="selectSubject('الرياضيات')">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div>الرياضيات</div>
+                </div>
+                
+                <div class="subject-card" onclick="selectSubject('العلوم')">
+                    <div class="subject-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div>العلوم</div>
+                </div>
+                
+                <div class="subject-card" onclick="selectSubject('الدراسات الاجتماعية')">
+                    <div class="subject-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>الدراسات الاجتماعية</div>
+                </div>
+                
+                <div class="subject-card" onclick="selectSubject('الحاسوب')">
+                    <div class="subject-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div>الحاسوب</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة المدرسين -->
+        <div id="tutors-screen" class="screen">
+            <h2>المدرسين المتاحين</h2>
+            <p style="text-align: center; color: #6c757d;">
+                اختر المدرس المناسب لك
+            </p>
+            
+            <div class="tutor-list">
+                <div class="tutor-card" onclick="selectTutor('Eman Hassan')">
+                    <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Eman Hassan" class="tutor-img">
+                    <div class="tutor-info">
+                        <div class="tutor-name">إيمان حسن</div>
+                        <div class="tutor-desc">مدرسة لغة عربية متخصصة</div>
+                        <div class="tutor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            (5 تقييمات)
+                        </div>
+                        <div class="tutor-price">60 جنيه/ساعة</div>
+                    </div>
+                </div>
+                
+                <div class="tutor-card" onclick="selectTutor('Mohamed Ali')">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mohamed Ali" class="tutor-img">
+                    <div class="tutor-info">
+                        <div class="tutor-name">محمد علي</div>
+                        <div class="tutor-desc">مدرس رياضيات وعلوم</div>
+                        <div class="tutor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            (5 تقييمات)
+                        </div>
+                        <div class="tutor-price">100 جنيه/ساعة</div>
+                    </div>
+                </div>
+                
+                <div class="tutor-card" onclick="selectTutor('Ahmed Saeed')">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ahmed Saeed" class="tutor-img">
+                    <div class="tutor-info">
+                        <div class="tutor-name">أحمد سعيد</div>
+                        <div class="tutor-desc">مدرس لغة إنجليزية</div>
+                        <div class="tutor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            (4 تقييمات)
+                        </div>
+                        <div class="tutor-price">80 جنيه/ساعة</div>
+                    </div>
+                </div>
+                
+                <div class="tutor-card" onclick="selectTutor('Sara Mohamed')">
+                    <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Sara Mohamed" class="tutor-img">
+                    <div class="tutor-info">
+                        <div class="tutor-name">سارة محمد</div>
+                        <div class="tutor-desc">مدرسة حاسوب وتكنولوجيا</div>
+                        <div class="tutor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            (7 تقييمات)
+                        </div>
+                        <div class="tutor-price">90 جنيه/ساعة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة المدرس -->
+        <div id="tutor-profile-screen" class="screen">
+            <div class="profile-header">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mohamed Ali" class="profile-img">
+                <h2>محمد علي</h2>
+                <div class="profile-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    (5 تقييمات)
+                </div>
+                <div class="tutor-price" style="font-size: 20px;">100 جنيه/ساعة</div>
+            </div>
+            
+            <h3>المواد التي يدرسها:</h3>
+            <div class="subjects-list">
+                <span class="subject-tag">الرياضيات</span>
+                <span class="subject-tag">العلوم</span>
+                <span class="subject-tag">اللغة الإنجليزية</span>
+            </div>
+            
+            <h3>مواعيد الدروس:</h3>
+            <div class="time-slots">
+                <div class="time-slot" onclick="selectTimeSlot(this)">2:00 م - 4:00 م</div>
+                <div class="time-slot" onclick="selectTimeSlot(this)">4:00 م - 6:00 م</div>
+                <div class="time-slot" onclick="selectTimeSlot(this)">6:00 م - 8:00 م</div>
+                <div class="time-slot" onclick="selectTimeSlot(this)">8:00 م - 10:00 م</div>
+            </div>
+            
+            <button class="btn" onclick="showScreen('payment-screen')">
+                حجز الدرس <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+        
+        <!-- شاشة الدفع -->
+        <div id="payment-screen" class="screen">
+            <h2>اختر طريقة الدفع</h2>
+            <p style="text-align: center; color: #6c757d; margin-bottom: 25px;">
+                اختر طريقة الدفع المناسبة لك
+            </p>
+            
+            <div class="payment-options">
+                <div class="payment-option" onclick="selectPaymentMethod(this)">
+                    <div>
+                        <div style="font-weight: bold;">الدفع نقداً في أول درس</div>
+                        <div style="color: #6c757d; font-size: 14px;">ادفع للمدرس مباشرة في أول درس</div>
+                    </div>
+                    <i class="fas fa-money-bill-wave payment-icon"></i>
+                </div>
+                
+                <div class="payment-option" onclick="selectPaymentMethod(this)">
+                    <div>
+                        <div style="font-weight: bold;">Fawry</div>
+                        <div style="color: #6c757d; font-size: 14px;">الدفع من خلال فوري</div>
+                    </div>
+                    <i class="fas fa-mobile-alt payment-icon"></i>
+                </div>
+                
+                <div class="payment-option" onclick="selectPaymentMethod(this)">
+                    <div>
+                        <div style="font-weight: bold;">Vodafone Cash</div>
+                        <div style="color: #6c757d; font-size: 14px;">الدفع من خلال فودافون كاش</div>
+                    </div>
+                    <i class="fas fa-wallet payment-icon"></i>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showScreen('confirmation-screen')">
+                تأكيد الدفع <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <button class="btn btn-secondary" onclick="showScreen('tutor-profile-screen')">
+                رجوع <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <!-- شاشة تأكيد الحجز -->
+        <div id="confirmation-screen" class="screen">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>تم الحجز بنجاح!</h2>
+                <p style="color: #6c757d; margin-bottom: 25px;">
+                    تم تأكيد حجز الدرس بنجاح، ستتلقى رسالة تأكيد بالبريد الإلكتروني
+                </p>
+                
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <span>المادة:</span>
+                        <span style="font-weight: bold;">الرياضيات</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>المدرس:</span>
+                        <span style="font-weight: bold;">محمد علي</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>التاريخ والوقت:</span>
+                        <span style="font-weight: bold;">2:00 م - 4:00 م</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>السعر:</span>
+                        <span style="font-weight: bold; color: #27ae60;">100 جنيه</span>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="showScreen('subjects-screen')">
+                    حجز درس آخر <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- حقوق الملكية فقط -->
+        <div class="copyright-footer">
+            جميع الحقوق محفوظة للمطور محمد سعد © 2025
+        </div>
+        
+        <!-- شريط التنقل السفلي -->
+        <div class="navigation">
+            <div class="nav-item active" onclick="showScreen('subjects-screen')">
+                <i class="fas fa-book nav-icon"></i>
+                <div>المواد</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('tutors-screen')">
+                <i class="fas fa-chalkboard-teacher nav-icon"></i>
+                <div>المدرسين</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('payment-screen')">
+                <i class="fas fa-credit-card nav-icon"></i>
+                <div>الدفع</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('confirmation-screen')">
+                <i class="fas fa-user nav-icon"></i>
+                <div>حسابي</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة للتبديل بين الشاشات
+        function showScreen(screenId) {
+            // إخفاء جميع الشاشات
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // إظهار الشاشة المطلوبة
+            document.getElementById(screenId).classList.add('active');
+            
+            // تحديث شريط التنقل
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // إظهار أو إخفاء زر العودة
+            if (screenId === 'login-screen') {
+                document.getElementById('backButton').style.display = 'none';
+            } else {
+                document.getElementById('backButton').style.display = 'flex';
+            }
+        }
+        
+        // دالة لمحاكاة تسجيل الدخول
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('يرجى إدخال البريد الإلكتروني وكلمة المرور');
+                return;
+            }
+            
+            // الانتقال مباشرة إلى صفحة المواد
+            showScreen('subjects-screen');
+        }
+        
+        // دالة لاختيار المادة
+        function selectSubject(subject) {
+            alert(`تم اختيار مادة: ${subject}`);
+            showScreen('tutors-screen');
+        }
+        
+        // دالة لاختيار المدرس
+        function selectTutor(tutor) {
+            alert(`تم اختيار المدرس: ${tutor}`);
+            showScreen('tutor-profile-screen');
+        }
+        
+        // دالة لاختيار موعد الحصة
+        function selectTimeSlot(element) {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        // دالة لاختيار طريقة الدفع
+        function selectPaymentMethod(element) {
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        // جعل عناصر التنقل قابلة للنقر
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(navItem => {
+                    navItem.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
